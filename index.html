@@ -8,58 +8,57 @@
 </head>
 <body>
 
-<nav class="navbar">
-    <div class="logo">👶 Baby<span>Switch</span></div>
-    <div class="nav-links">
-        <button id="btn-publier" class="btn-primary">Vendre un lot</button>
-    </div>
-</nav>
+    <nav class="navbar">
+        <div class="logo">👶 Baby<span>Switch</span></div>
+    </nav>
 
-<main class="container">
-    <section id="form-section" class="form-card">
-        <h2>Videz votre coffre ! 📦</h2>
-        <p>Créez votre lot de vêtements en quelques clics.</p>
-        
-        <form id="lot-form">
-            <div class="form-group">
-                <label>Nom du lot (ex: Pack Été Garçon)</label>
-                <input type="text" id="lot-name" placeholder="Titre de l'annonce" required>
-            </div>
-
-            <div class="form-row">
-                <div class="form-group">
-                    <label>Taille / Âge</label>
-                    <select id="lot-size">
-                        <option value="0-3">0-3 mois</option>
-                        <option value="6">6 mois</option>
-                        <option value="12">12 mois</option>
-                        <option value="18" selected>18 mois</option>
-                        <option value="24">24 mois</option>
-                        <option value="36">3 ans</option>
-                    </select>
+    <main class="container">
+        <section id="page-accueil" class="page-content">
+            <h3>Les dernières pépites 🌟</h3>
+            <div id="lots-display" class="grid-feed">
                 </div>
-                <div class="form-group">
-                    <label>Nombre de pièces</label>
-                    <input type="number" id="lot-count" value="5" min="1">
-                </div>
-            </div>
+        </section>
 
-            <div class="form-group">
-                <label>Prix du lot (€)</label>
-                <input type="number" id="lot-price" placeholder="Ex: 15" step="0.50" required>
+        <section id="page-vendre" class="page-content" style="display:none">
+            <div class="form-card">
+                <h2>Videz votre coffre ! 📦</h2>
+                <form id="lot-form">
+                    <div class="form-group">
+                        <label>Nom du lot</label>
+                        <input type="text" id="lot-name" placeholder="Titre de l'annonce" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Taille / Âge</label>
+                            <select id="lot-size">
+                                <option value="0-3">0-3m</option>
+                                <option value="6">6m</option>
+                                <option value="12">12m</option>
+                                <option value="18" selected>18m</option>
+                                <option value="24">24m</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Pièces</label>
+                            <input type="number" id="lot-count" value="5">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Prix (€)</label>
+                        <input type="number" id="lot-price" required>
+                    </div>
+                    <button type="submit" class="btn-submit">Mettre en ligne</button>
+                </form>
             </div>
+        </section>
+    </main>
 
-            <button type="submit" class="btn-submit">Mettre en ligne</button>
-        </form>
-    </section>
-
-    <section class="feed-section">
-        <h3>Les dernières pépites 🌟</h3>
-        <div id="lots-display" class="grid-feed">
-            </div>
-    </section>
-</main>
+    <div class="tab-bar">
+    <button class="tab-btn active" onclick="naviguer('accueil', this)">🏠 <span>Accueil</span></button>
+    <button class="tab-btn" onclick="naviguer('vendre', this)">➕ <span>Vendre</span></button>
+</div>
 
 <script src="app.js"></script>
+
 </body>
 </html>
